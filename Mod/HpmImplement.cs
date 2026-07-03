@@ -423,15 +423,18 @@ public sealed class HpmImplement : BaseImplement, IOneshotCommand
             if (withSource)
             {
                 var srcDir = Path.Combine(projectPath, "src");
+                var tempSrcDir = Path.Combine(tempDir, "src");
+                Directory.CreateDirectory(tempSrcDir);
+
                 if (Directory.Exists(srcDir))
                 {
                     Console.WriteLine("hpm pack: including source code...");
-                    CopyHostDirectory(srcDir, Path.Combine(tempDir, "src"));
+                    CopyHostDirectory(srcDir, tempSrcDir);
                 }
 
                 // Also include .csproj at root for standalone rebuild
                 foreach (var csproj in Directory.GetFiles(projectPath, "*.csproj"))
-                    File.Copy(csproj, Path.Combine(tempDir, "src", Path.GetFileName(csproj)), overwrite: true);
+                    File.Copy(csproj, Path.Combine(tempSrcDir, Path.GetFileName(csproj)), overwrite: true);
             }
 
             // Create .hpk (tar.gz)
